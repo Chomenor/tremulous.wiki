@@ -1,0 +1,59 @@
+= Pure Server Handling =
+
+When connected to a pure server, the order of the pk3s on the pure list determines the filesystem precedence, regardless of where the pk3s are located on the client's system. The first pk3s listed on the pure list will override later pk3s.
+
+On a normal pure server, the client is only allowed load pk3s that are on the pure list, but is not necessarily required to have all the pk3s on the pure list. Some files may be practically required for the game to work, but it is not enforced by the pure system.
+
+A semi-pure option that would keep the pk3 precedence behavior of the pure list, but allow clients to use content outside the pure list when permitted by the server, has been proposed for Tremulous but the exact functionality has not been determined yet.
+
+= Precedence Categories =
+
+When at the main menu, in a local game, or connected to an unpure server, files are sorted according to the following categories, from highest to lowest precedence:
+
+* current mod
+* basemod
+* default content
+* base directories
+* inactive mods
+
+== current mod ==
+
+The current mod is controlled by the fs_game cvar, which represents the name the active mod directory, and can be set either by a remote server or by the user in the menu.
+
+== basemod ==
+
+The basemod directory is a special mod directory named "basemod" which works like an always-active mod. It can be used for testing and permanent modifications installed by the user. Servers are not allowed to auto-download to this location.
+
+== default content ==
+
+This category represents "standard" content which is included with releases and handled specially by the engine. It may include certain pk3s designated by hardcoded hashes as well as stock game dlls. The content and precedence within this category can be adjusted depending on the version and compatibility requirements of a remote server.
+
+== base directories ==
+
+The base directories are used to store miscellaneous paks that are not part of a mod. The majority of maps and other game content will go in this category. For compatibility purposes this category is currently divided into three directories. The precedence between these directories can be switched depending on the version and compatibility requirements of a remote server, but in general all three directories will be searchable on any server.
+
+* base - for content compatible with all versions of Tremulous
+* gpp - for content compatible with gpp and up
+* trem_1.3 - for content compatible with 1.3 and up
+
+== inactive mods ==
+
+Other mod directories that are not part of the previous categories can be searched as a last resort if content cannot be located anywhere else. This behavior can be enabled/disabled by cvar.
+
+= Additional Precedence Details =
+
+== Homepath vs Basepath ==
+
+Most of the normal precedence rules apply regardless of whether files are in the homepath or basepath, i.e. they are treated as if they are the same directory. However, in the case of pk3 files and files outside of pk3s that have the exact same name, the directory used as the "write directory" by the filesystem, which is typically the homepath, has precedence. This is so that when the game writes a file such as a config to a certain location it can expect to read the same file back without a file in the other directory permanently overriding it.
+
+== Files directly on disk vs Files in pk3s ==
+
+Generally files directly on disk override files in pk3s when they are in the same directory.
+
+== DLLs vs QVMs ==
+
+Generally dlls override qvms when they are in the same directory, when dll loading is enabled for the given game module.
+
+== Pk3dir Precedence ==
+
+Generally pk3dirs are treated the same as a pk3 with the same name. If a pk3dir and pk3 both have the same name the pk3dir has precedence.
