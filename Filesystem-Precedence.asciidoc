@@ -18,7 +18,7 @@ When at the main menu, in a local game, or connected to an unpure server, files 
 
 == current mod ==
 
-The current mod is controlled by the fs_game cvar, which represents the name the active mod directory, and can be set either by a remote server or by the user in the menu.
+The current mod is controlled by the *fs_game* cvar, which represents the name the active mod directory, and can be set either by a remote server or by the user in the menu.
 
 == basemod ==
 
@@ -36,15 +36,35 @@ The base directories are used to store miscellaneous paks that are not part of a
 * gpp - for content compatible with gpp and up
 * trem_1.3 - for content compatible with 1.3 and up
 
+<!--
+
+With special consideration to "engine versions"; we should use our existing semantic versioning library for organizing precedence. See here: https://github.com/GrangerHub/tremulous/tree/master/external/semver
+
+Currently quake3 will sort the numbers "1", "2" and "11" as : "1 11 2" (because it's sorting asciibetical)
+
+-->
+
 == inactive mods ==
 
 Other mod directories that are not part of the previous categories can be searched as a last resort if content cannot be located anywhere else. This behavior can be enabled/disabled by cvar.
+
+<!--
+
+blowFish 6/4/18: What is is the name of this cvar?
+
+ -->
 
 = Additional Precedence Details =
 
 == Homepath vs Basepath ==
 
 Most of the normal precedence rules apply regardless of whether files are in the homepath or basepath, i.e. they are treated as if they are the same directory. However, in the case of pk3 files and files outside of pk3s that have the exact same name, the directory used as the "write directory" by the filesystem, which is typically the homepath, has precedence. This is so that when the game writes a file such as a config to a certain location it can expect to read the same file back without a file in the other directory permanently overriding it.
+
+<!--
+
+blowFish 6/4/18: @chromenor, do we need to distinguish between config's packaged inside a pk3 vs those on disk (i.e., "default.cfg" and "autogen.cfg")?
+
+-->
 
 == Files directly on disk vs Files in pk3s ==
 
@@ -54,6 +74,18 @@ Generally files directly on disk override files in pk3s when they are in the sam
 
 Generally dlls override qvms when they are in the same directory, when dll loading is enabled for the given game module.
 
+<!--
+
+blowFish 6/4/18: @chromenor: This isn't the behavior of the existing quake3 filesystem; this is specific to your filesystem?
+
+-->
+
 == Pk3dir Precedence ==
 
 Generally pk3dirs are treated the same as a pk3 with the same name. If a pk3dir and pk3 both have the same name the pk3dir has precedence.
+
+<!--
+
+blowFish 6/4/18: @chromenor: Will pk3dir take precednce over a PK3 when connecting to a pure server?
+
+--> 
