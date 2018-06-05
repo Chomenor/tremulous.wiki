@@ -44,6 +44,11 @@ Currently quake3 will sort the numbers "1", "2" and "11" as : "1 11 2" (because 
 
 chomenor 6/4/18: This is for pk3s within the base directory, right? The precedence between the base directories is handled specially by the engine so it probably doesn't make sense to use any kind of generic sorting scheme.
 
+
+blowfish 6/4/18: 
+  * What I'm saying is I'd like a smarter sorting of both "versioned base's" and the pk3's themselves.
+  * Default load preference is pk3/qvm (`vm_cgame 2`, `vm_ui 2` and `vm_game 2`)
+
 -->
 
 == inactive mods ==
