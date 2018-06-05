@@ -42,6 +42,8 @@ With special consideration to "engine versions"; we should use our existing sema
 
 Currently quake3 will sort the numbers "1", "2" and "11" as : "1 11 2" (because it's sorting asciibetical)
 
+chomenor 6/4/18: This is for pk3s within the base directory, right? The precedence between the base directories is handled specially by the engine so it probably doesn't make sense to use any kind of generic sorting scheme.
+
 -->
 
 == inactive mods ==
@@ -52,7 +54,9 @@ Other mod directories that are not part of the previous categories can be search
 
 blowFish 6/4/18: What is is the name of this cvar?
 
- -->
+chomenor 6/4/18: There are two cvars. It is documented here: https://github.com/Chomenor/ioq3_new_filesystem/blob/master/new-filesystem-readme.md#inactive-mod-support
+
+-->
 
 = Additional Precedence Details =
 
@@ -63,6 +67,8 @@ Most of the normal precedence rules apply regardless of whether files are in the
 <!--
 
 blowFish 6/4/18: @chromenor, do we need to distinguish between config's packaged inside a pk3 vs those on disk (i.e., "default.cfg" and "autogen.cfg")?
+
+chomenor 6/4/18: autogen.cfg probably shouldn't be loadable from a pk3, which I believe is how the current implementation works. Other aspects can be tweaked depending on the requirements of your project.
 
 -->
 
@@ -78,6 +84,8 @@ Generally dlls override qvms when they are in the same directory, when dll loadi
 
 blowFish 6/4/18: @chromenor: This isn't the behavior of the existing quake3 filesystem; this is specific to your filesystem?
 
+chomenor 6/4/18: I'm not aware that this is different from the existing filesystem in general. Is there a specific situation where you found different behavior?
+
 -->
 
 == Pk3dir Precedence ==
@@ -87,5 +95,7 @@ Generally pk3dirs are treated the same as a pk3 with the same name. If a pk3dir 
 <!--
 
 blowFish 6/4/18: @chromenor: Will pk3dir take precednce over a PK3 when connecting to a pure server?
+
+chomenor 6/4/18: Currently pk3dirs are not loaded at all when connected to a pure server. pk3dirs don't receive a hash like a normal pk3 which means they can't be listed in sv_paks on the server.
 
 --> 
