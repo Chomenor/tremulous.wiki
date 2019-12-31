@@ -91,6 +91,7 @@ blowFish 6/4/18: @chromenor: This isn't the behavior of the existing quake3 file
 
 chomenor 6/4/18: I'm not aware that this is different from the existing filesystem in general. Is there a specific situation where you found different behavior?
 
+dGr8LookinSparky 12/31/2019:  The current behaviour of the old system that we have is in order to load the dynamic library version and not the corresponding QVM, the server must not be pure, and the corresponding vm_ cvar should be set to 0 (vm_cgame or vm_ui or vm_game).  If the corresponding cvar is set to 2 (which is the default value), it would try to load the QVM first.  I'm not entirely sure what setting to 1 does.  The enum related to those cvars is vmInterpret_t, found here: https://github.com/GrangerHub/tremulous/blob/master/src/qcommon/vm.h#L20 .
 -->
 
 == Pk3dir Precedence ==
