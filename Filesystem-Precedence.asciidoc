@@ -12,7 +12,7 @@ When at the main menu, in a local game, or connected to an unpure server, files 
 
 * current mod
 * basemod
-* default content
+* core content
 * base directories
 * inactive mods
 
@@ -24,7 +24,7 @@ The current mod is controlled by the *fs_game* cvar, which represents the name t
 
 The basemod directory is a special mod directory named "basemod" which works like an always-active mod. It can be used for testing and permanent modifications installed by the user. Servers are not allowed to auto-download to this location.
 
-== default content ==
+== core content ==
 
 This category represents "standard" content which is included with releases and handled specially by the engine. It may include certain pk3s designated by hardcoded hashes as well as stock game dlls. The content and precedence within this category can be adjusted depending on the version and compatibility requirements of a remote server.
 
@@ -34,34 +34,13 @@ The base directories are used to store miscellaneous paks that are not part of a
 
 * base - for content compatible with all versions of Tremulous
 * gpp - for content compatible with gpp and up
-* trem_1.3 - for content compatible with 1.3 and up
-
-<!--
-
-With special consideration to "engine versions"; we should use our existing semantic versioning library for organizing precedence. See here: https://github.com/GrangerHub/tremulous/tree/master/external/semver
-
-Currently quake3 will sort the numbers "1", "2" and "11" as : "1 11 2" (because it's sorting asciibetical)
-
-chomenor 6/4/18: This is for pk3s within the base directory, right? The precedence between the base directories is handled specially by the engine so it probably doesn't make sense to use any kind of generic sorting scheme.
-
-
-blowfish 6/4/18: 
-  * What I'm saying is I'd like a smarter sorting of both "versioned base's" and the pk3's themselves.
-  * Default load preference is pk3/qvm (`vm_cgame 2`, `vm_ui 2` and `vm_game 2`)
-
--->
+* trem13 - for content compatible with 1.3 and up
 
 == inactive mods ==
 
 Other mod directories that are not part of the previous categories can be searched as a last resort if content cannot be located anywhere else. This behavior can be enabled/disabled by cvar.
 
-<!--
-
-blowFish 6/4/18: What is is the name of this cvar?
-
-chomenor 6/4/18: There are two cvars. It is documented here: https://github.com/Chomenor/ioq3_new_filesystem/blob/master/new-filesystem-readme.md#inactive-mod-support
-
--->
+Additional documentation: https://github.com/Chomenor/ioq3_new_filesystem/blob/master/new-filesystem-readme.md#inactive-mod-support
 
 = Additional Precedence Details =
 
@@ -69,39 +48,14 @@ chomenor 6/4/18: There are two cvars. It is documented here: https://github.com/
 
 Most of the normal precedence rules apply regardless of whether files are in the homepath or basepath, i.e. they are treated as if they are the same directory. However, in the case of pk3 files and files outside of pk3s that have the exact same name, the directory used as the "write directory" by the filesystem, which is typically the homepath, has precedence. This is so that when the game writes a file such as a config to a certain location it can expect to read the same file back without a file in the other directory permanently overriding it.
 
-<!--
-
-blowFish 6/4/18: @chromenor, do we need to distinguish between config's packaged inside a pk3 vs those on disk (i.e., "default.cfg" and "autogen.cfg")?
-
-chomenor 6/4/18: autogen.cfg probably shouldn't be loadable from a pk3, which I believe is how the current implementation works. Other aspects can be tweaked depending on the requirements of your project.
-
--->
-
 == Files directly on disk vs Files in pk3s ==
 
 Generally files directly on disk override files in pk3s when they are in the same directory.
 
 == DLLs vs QVMs ==
 
-Generally dlls override qvms when they are in the same directory, when dll loading is enabled for the given game module.
-
-<!--
-
-blowFish 6/4/18: @chromenor: This isn't the behavior of the existing quake3 filesystem; this is specific to your filesystem?
-
-chomenor 6/4/18: I'm not aware that this is different from the existing filesystem in general. Is there a specific situation where you found different behavior?
-
-dGr8LookinSparky 12/31/2019:  The current behaviour of the old system that we have is in order to load the dynamic library version and not the corresponding QVM, the server must not be pure, and the corresponding vm_ cvar should be set to 0 (vm_cgame or vm_ui or vm_game).  If the corresponding cvar is set to 2 (which is the default value), it would try to load the QVM first.  I'm not entirely sure what setting to 1 does.  The enum related to those cvars is vmInterpret_t, found here: https://github.com/GrangerHub/tremulous/blob/master/src/qcommon/vm.h#L20 .
--->
+Generally dlls override qvms when they are in the same directory, when dll loading is enabled for the given game module. Dlls are only loaded when 1) not connected to a pure server and 2) the cvar for the given module (e.g. vm_game, vm_cgame, vm_ui) is set to 0.
 
 == Pk3dir Precedence ==
 
-Generally pk3dirs are treated the same as a pk3 with the same name. If a pk3dir and pk3 both have the same name the pk3dir has precedence.
-
-<!--
-
-blowFish 6/4/18: @chromenor: Will pk3dir take precednce over a PK3 when connecting to a pure server?
-
-chomenor 6/4/18: Currently pk3dirs are not loaded at all when connected to a pure server. pk3dirs don't receive a hash like a normal pk3 which means they can't be listed in sv_paks on the server.
-
---> 
+Generally pk3dirs are treated the same as a pk3 with the same name. If a pk3dir and pk3 both have the same name the pk3dir has precedence. Pk3dirs are not loaded when connected to a pure server, because they don't receive a hash like a normal pk3 and therefore can't be listed in sv_paks on the server.
